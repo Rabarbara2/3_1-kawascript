@@ -5,6 +5,7 @@
   const cw3 = document.getElementById('cw3')
   const cw4 = document.getElementById('cw4')
   const answer = document.getElementById('answer')
+  const konsolka = document.getElementById('konsolka')
 
   example.addEventListener("click", function() {
     fetch('https://jsonplaceholder.typicode.com/posts')
@@ -71,6 +72,13 @@
     answer.innerHTML += `<p>${post.body}</p>`;
   });
 
+  konsolka.addEventListener("click", function() {
+    fetch('https://jsonplaceholder.typicode.com/posts')
+      .then(response => response.json())
+      .then(array => {
+        console.log(array)
+      })
+  })
 
 
 })();

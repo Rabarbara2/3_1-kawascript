@@ -6,6 +6,7 @@
   const cw4 = document.getElementById('cw4')
   const answer = document.getElementById('answer')
   const konsolka = document.getElementById('konsolka')
+  const popup = document.getElementById('popup')
 
   example.addEventListener("click", function() {
     fetch('https://jsonplaceholder.typicode.com/posts')
@@ -79,6 +80,8 @@
         console.log(array)
       })
   })
-
+  popup.addEventListener("click", function() {
+    window.alert("Loading...");
+  })
 
 })();

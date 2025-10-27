@@ -3,7 +3,7 @@ html {
   width: 100%;
 
   body {
-    background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+    background: linear-gradient(135deg, #74ebd5 0%, #acb6e5 100%);
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 20px;
@@ -14,7 +14,7 @@ html {
   }
 
   button {
-    background-color: #4A90E2;
+    background-color: #4a90e2;
     border: none;
     color: white;
     padding: 12px 20px;

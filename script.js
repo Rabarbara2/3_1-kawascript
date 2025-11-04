@@ -1,27 +1,25 @@
 (function () {
-  const cw1 = document.getElementById("cw1");
+  const cw1 = document.getElementById("guzik");
+  const namee = document.getElementById("name");
+  const capitall = document.getElementById("capital");
+  const populationn = document.getElementById("population");
+  const regionn = document.getElementById("region");
+  const subregionn = document.getElementById("subregion");
+
+  const capitalInput = document.getElementById("capitalInput");
 
   cw1.addEventListener("click", function () {
-    Promise.all([
-      fetch("https://my-json-server.typicode.com/Rabarbara2/jason/posts").then(
-        (r) => r.json()
-      ),
-      fetch(
-        "https://my-json-server.typicode.com/Rabarbara2/jason/comments"
-      ).then((r) => r.json()),
-    ])
-      .then(([posts, comments]) => {
-        posts.forEach((post) => {
-          answer.innerHTML += `<h2>${post.title}</h2>`;
-
-          const postComments = comments.filter((c) => c.postId === post.id);
-
-          postComments.forEach((comment) => {
-            answer.innerHTML += `<p> ${comment.body}</p>`;
-          });
-          answer.innerHTML += `<hr>`;
-        });
+    const capital = capitalInput.value.trim();
+    fetch(`https://restcountries.com/v3.1/capital/${capital}`)
+      .then((response) => response.json())
+      .then((array) => {
+        const country = array[0];
+        namee.innerHTML = country.name.common;
+        capitall.innerHTML = country.capital;
+        populationn.innerHTML = country.population;
+        regionn.innerHTML = country.region;
+        subregionn.innerHTML = country.subregion;
       })
-      .catch((error) => console.error("Błąd:", error));
+      .catch((err) => console.error("Błąd pobierania:", err));
   });
 })();
